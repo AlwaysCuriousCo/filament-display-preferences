@@ -45,10 +45,13 @@ trait HasListSettings
      */
     public static function settingsSchema(): array
     {
+        $amounts = array_unique([5, 10, 15, 25, 50, (int) static::defaultSettings()['rows']]);
+        sort($amounts);
+
         return [
             Select::make('rows')
                 ->label(__('filament-display-preferences::messages.list.rows'))
-                ->options(array_combine($amounts = [5, 10, 15, 25, 50], $amounts))
+                ->options(array_combine($amounts, array_map(strval(...), $amounts)))
                 ->selectablePlaceholder(false)
                 ->required(),
             Radio::make('more')

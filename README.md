@@ -67,7 +67,7 @@ $panel->plugin(DisplayPreferencesPlugin::make());
 
 ### Widget names
 
-While customizing, a widget goes by its class name: `LatestOrders` is "Latest Orders". To match the headings people see, name them on the dashboard:
+While customizing, a widget goes by its class name: `LatestOrders` is "Latest Orders". One placed twice is numbered, as in "Latest Orders (2)". To match the headings people see, name them on the dashboard:
 
 ```php
 protected function getWidgetLabels(): array

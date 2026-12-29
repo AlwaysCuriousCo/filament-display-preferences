@@ -436,8 +436,9 @@ trait CustomizesDashboard
     private function widgetLabel(string $name): string
     {
         $widget = $this->widgetClass($name);
+        $number = Str::after($name, Preferences::nameOf($widget).'-');
 
-        return $this->getWidgetLabels()[$widget] ?? Str::headline(class_basename($widget));
+        return ($this->getWidgetLabels()[$widget] ?? Str::headline(class_basename($widget))).($number === $name ? '' : " ({$number})");
     }
 
     /**

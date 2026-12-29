@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use AlwaysCurious\FilamentDisplayPreferences\Concerns\HasListSettings;
 use AlwaysCurious\FilamentDisplayPreferences\DisplayPreference;
 use AlwaysCurious\FilamentDisplayPreferences\Preferences;
 use Filament\Actions\Testing\TestAction;
@@ -187,6 +188,20 @@ it('gives each person their own settings for a list, and three ways to the rest 
     expect(People::settings())->toBe(['rows' => 10, 'more' => 'button', 'verified' => false]);
 });
 
+it('offers a list\'s own default number of rows', function () {
+    $list = new class
+    {
+        use HasListSettings;
+
+        protected static function ownDefaultSettings(): array
+        {
+            return ['rows' => 8];
+        }
+    };
+
+    expect($list::settingsSchema()[0]->getOptions())->toBe([5 => '5', 8 => '8', 10 => '10', 15 => '15', 25 => '25', 50 => '50']);
+});
+
 it('offers settings only for widgets that have them and that the person may see', function (string $widget) {
     $this->actingAs(UserFactory::new()->create());
 
@@ -201,6 +216,7 @@ it('arranges each dashboard separately, and the same widget placed twice separat
     $this->actingAs(boss());
     $second = named(Note::class).'-2';
 
+    Livewire::test(Reports::class)->set('customizing', true)->assertSee('Hide Note (2)');
     Livewire::test(Reports::class)->assertSeeInOrder(['First note', 'Second note'])
         ->call('reorderWidgets', [$second, named(Note::class), named(Totals::class)]);
     Livewire::test(Reports::class)->assertSeeInOrder(['Second note', 'First note'])->call('hideWidget', $second);
