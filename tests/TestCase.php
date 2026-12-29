@@ -2,17 +2,22 @@
 
 declare(strict_types=1);
 
-namespace VendorName\Skeleton\Tests;
+namespace AlwaysCurious\FilamentDisplayPreferences\Tests;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Orchestra\Testbench\Concerns\WithWorkbench;
 use Orchestra\Testbench\TestCase as Orchestra;
-use VendorName\Skeleton\SkeletonServiceProvider;
 
 abstract class TestCase extends Orchestra
 {
-    protected function getPackageProviders($app): array
+    use RefreshDatabase;
+    use WithWorkbench;
+
+    protected $enablesPackageDiscoveries = true;
+
+    protected function defineEnvironment($app): void
     {
-        return [
-            SkeletonServiceProvider::class,
-        ];
+        $app['config']->set('app.key', 'base64:'.base64_encode(str_repeat('a', 32)));
+        $app['config']->set('database.default', 'testing');
     }
 }

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Everyone participating in the :package_name community is expected to follow this Code of Conduct.
+Everyone participating in the Filament Display Preferences community is expected to follow this Code of Conduct.
 
 ## Guidelines
 

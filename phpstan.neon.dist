@@ -2,7 +2,11 @@ parameters:
     level: 7
     paths:
         - src
-        - config
         - database
-        - routes
+        # Uses the package's traits, which are only analysed where they are used.
+        - workbench/app
+    treatPhpDocTypesAsCertain: false
     tmpDir: build/phpstan
+    ignoreErrors:
+        # Called only on widgets checked to use HasSettings.
+        - '#undefined static method Filament\\Widgets\\Widget::settings(Schema)?\(\)#'
