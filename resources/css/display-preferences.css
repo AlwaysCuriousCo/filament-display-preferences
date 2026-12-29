@@ -1,0 +1,361 @@
+/* Plain CSS on Filament's own colour variables, so a panel needs no custom theme. */
+
+/* The tab, in the space above the page's heading. */
+.fi-dp-tab-ctn {
+    position: relative;
+    z-index: 1;
+}
+
+.fi-dp-tab {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 1.5rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--gray-200);
+    border-top: 0;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: #fff;
+    color: var(--gray-600);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.fi-dp-tab:hover {
+    color: var(--gray-950);
+}
+
+.fi-dp-tab:focus-visible {
+    outline: 2px solid var(--primary-500);
+}
+
+.fi-dp-tab .fi-icon {
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
+/* The grid. */
+.fi-dp-dashboard {
+    position: relative;
+}
+
+.fi-dp-customizing {
+    padding-bottom: 5rem;
+}
+
+.fi-dp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.fi-dp-cell {
+    position: relative;
+    min-width: 0;
+}
+
+@media (width >= 64rem) {
+    .fi-dp-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .fi-dp-cell {
+        grid-column: span var(--fi-dp-span) / span var(--fi-dp-span);
+    }
+}
+
+.fi-dp-customizing .fi-dp-cell {
+    padding: 0 0.5rem 0.5rem;
+    border-radius: 0.75rem;
+    background: var(--gray-100);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--gray-950) 10%, transparent);
+}
+
+.fi-dp-ghost {
+    opacity: 0.4;
+}
+
+.fi-dp-cell-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.25rem;
+    color: var(--gray-700);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.fi-dp-handle {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding-block: 0.25rem;
+    padding-inline-start: 0.25rem;
+}
+
+.fi-dp-handle > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fi-dp-handle > .fi-icon {
+    display: none;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--gray-400);
+}
+
+.fi-dp-edge {
+    display: none;
+}
+
+@media (width >= 64rem) {
+    .fi-dp-edge {
+        position: absolute;
+        inset-block: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1rem;
+        outline: none;
+        cursor: ew-resize;
+        touch-action: none;
+    }
+
+    .fi-dp-edge-start {
+        inset-inline-start: -0.5rem;
+    }
+
+    .fi-dp-edge-end {
+        inset-inline-end: -0.5rem;
+    }
+
+    .fi-dp-edge::before {
+        content: '';
+        width: 0.375rem;
+        height: 2.5rem;
+        border-radius: 999px;
+        background: var(--gray-300);
+    }
+
+    .fi-dp-edge:is(:hover, :focus-visible, :active)::before {
+        background: var(--primary-500);
+    }
+}
+
+.fi-dp-empty {
+    padding-block: 3rem;
+    color: var(--gray-500);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* The floating bar and its Screen options. */
+.fi-dp-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 1.5rem;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    margin-inline: auto;
+    padding: 0.5rem;
+}
+
+.fi-dp-customizing .fi-dp-bar {
+    display: flex;
+}
+
+.fi-dp-bar,
+.fi-dp-options {
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow:
+        0 0 0 1px color-mix(in oklab, var(--gray-950) 10%, transparent),
+        0 10px 15px -3px rgb(0 0 0 / 0.1),
+        0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.fi-dp-options {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: min(36rem, 100vw - 2rem);
+    max-height: 70vh;
+    margin-bottom: 0.5rem;
+    padding: 1rem;
+    overflow-y: auto;
+    transform: translateX(-50%);
+}
+
+.fi-dp-options-heading {
+    color: var(--gray-950);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.fi-dp-options-widgets {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.75rem;
+}
+
+@media (width >= 40rem) {
+    .fi-dp-options-widgets {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.fi-dp-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray-700);
+    font-size: 0.875rem;
+}
+
+.fi-dp-options-section {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gray-200);
+}
+
+.fi-dp-options-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.fi-dp-bin {
+    position: relative;
+    border-radius: 0.5rem;
+}
+
+.fi-dp-bin-active {
+    outline: 2px dashed var(--primary-500);
+}
+
+.fi-dp-bin:has(> [data-widget]) {
+    background: var(--danger-100);
+}
+
+.fi-dp-bin > [data-widget] {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* The reorder list. */
+.fi-dp-keyboard-only:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@media (pointer: fine) {
+    .fi-dp-handle > .fi-icon {
+        display: block;
+    }
+
+    .fi-dp-handle,
+    .fi-dp-reorder-name,
+    .fi-dp-reorder [x-sortable-handle] {
+        cursor: grab;
+    }
+
+    .fi-dp-handle:active {
+        cursor: grabbing;
+    }
+}
+
+/* On phones Filament stacks each row into a tall card; these stay one line each, so they are easy to drag. */
+@container (width < 36rem) {
+    .fi-dp-reorder > table > tbody > tr {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .fi-dp-reorder > table > tbody > tr > td:nth-last-child(2) {
+        flex: 1;
+    }
+
+    .fi-dp-reorder .fi-fo-field-label-content {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+.fi-dp-show-more {
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+}
+
+/* Dark mode. */
+.dark .fi-dp-tab,
+.dark .fi-dp-bar,
+.dark .fi-dp-options {
+    background: var(--gray-900);
+}
+
+.dark .fi-dp-tab {
+    border-color: rgb(255 255 255 / 0.1);
+    color: var(--gray-300);
+}
+
+.dark :is(.fi-dp-tab:hover, .fi-dp-options-heading) {
+    color: #fff;
+}
+
+.dark :is(.fi-dp-bar, .fi-dp-options) {
+    box-shadow:
+        0 0 0 1px rgb(255 255 255 / 0.15),
+        0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.dark .fi-dp-customizing .fi-dp-cell {
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15);
+}
+
+.dark :is(.fi-dp-cell-header, .fi-dp-option) {
+    color: var(--gray-200);
+}
+
+.dark .fi-dp-edge:not(:hover, :focus-visible, :active)::before {
+    background: var(--gray-600);
+}
+
+.dark .fi-dp-empty {
+    color: var(--gray-400);
+}
+
+.dark .fi-dp-options-section {
+    border-color: rgb(255 255 255 / 0.1);
+}
+
+.dark .fi-dp-bin:has(> [data-widget]) {
+    background: color-mix(in oklab, var(--danger-500) 30%, transparent);
+}

@@ -8,4 +8,4 @@ Only the latest major version receives security fixes.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability within :package_name, please send an email to :author_name at :author_email. All security vulnerabilities will be promptly addressed.
+If you discover a security vulnerability within Filament Display Preferences, please send an email to Timothy Wood at tim@alwayscurious.co. All security vulnerabilities will be promptly addressed.

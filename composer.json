@@ -1,31 +1,32 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "vendor-name/skeleton",
-    "description": "A Laravel package skeleton.",
+    "name": "alwayscurious/filament-display-preferences",
+    "description": "Let each user arrange, resize, hide and configure the widgets on their Filament dashboard.",
     "keywords": [
-        "vendor-name",
         "laravel",
-        "skeleton"
+        "filament",
+        "filament-plugin",
+        "dashboard",
+        "widgets",
+        "alwayscurious"
     ],
-    "homepage": "https://github.com/vendor-name/skeleton",
+    "homepage": "https://github.com/AlwaysCuriousCo/filament-display-preferences",
     "license": "MIT",
     "authors": [
         {
-            "name": "Author Name",
-            "email": "author@example.com",
+            "name": "Timothy Wood",
+            "email": "tim@alwayscurious.co",
             "role": "Developer"
         }
     ],
     "require": {
         "php": "^8.3",
+        "filament/filament": "^5.0",
         "illuminate/support": "^12.0||^13.0"
     },
     "require-dev": {
         "larastan/larastan": "^3.9",
-        "laravel/agent-detector": "^2.0",
-        "laravel/chisel": "^0.1",
         "laravel/pint": "^1.29",
-        "laravel/prompts": "^0.3",
         "laravel/pao": "^1.0",
         "orchestra/testbench": "^10.0||^11.0",
         "pestphp/pest": "^4.6||^5.0",
@@ -35,24 +36,18 @@
     },
     "autoload": {
         "psr-4": {
-            "VendorName\\Skeleton\\": "src/"
+            "AlwaysCurious\\FilamentDisplayPreferences\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "VendorName\\Skeleton\\Tests\\": "tests/",
+            "AlwaysCurious\\FilamentDisplayPreferences\\Tests\\": "tests/",
             "Workbench\\App\\": "workbench/app/",
             "Workbench\\Database\\Factories\\": "workbench/database/factories/",
             "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
         }
     },
     "scripts": {
-        "post-install-cmd": [
-            "@php configure.php"
-        ],
-        "post-update-cmd": [
-            "@php configure.php"
-        ],
         "post-autoload-dump": [
             "@clear",
             "@prepare"
@@ -96,11 +91,8 @@
     "extra": {
         "laravel": {
             "providers": [
-                "VendorName\\Skeleton\\SkeletonServiceProvider"
-            ],
-            "aliases": {
-                "Skeleton": "VendorName\\Skeleton\\Facades\\Skeleton"
-            }
+                "AlwaysCurious\\FilamentDisplayPreferences\\FilamentDisplayPreferencesServiceProvider"
+            ]
         }
     },
     "config": {
