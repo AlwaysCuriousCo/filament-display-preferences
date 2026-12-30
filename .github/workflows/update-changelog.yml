@@ -6,6 +6,15 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  queue: max
+
+env:
+  BRANCH: changelog-updates
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
   update:
@@ -18,15 +27,51 @@ jobs:
         with:
           ref: main
 
+      # Build on earlier changelog updates until their pull request is merged or closed, so no release notes are lost.
+      - name: Prepare branch
+        id: branch
+        run: |
+          ref=$(git ls-remote origin "refs/heads/$BRANCH")
+          tip=${ref%%[[:space:]]*}
+          state=""
+
+          if [ -n "$tip" ]; then
+            state=$(TIP=$tip gh pr list --head "$BRANCH" --base main --state all --json headRefOid,isCrossRepository,state \
+              --jq 'map(select((.isCrossRepository | not) and .headRefOid == env.TIP)) | .[0].state // "NONE"')
+          fi
+
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+
+          if [ "$state" = "OPEN" ] || [ "$state" = "NONE" ]; then
+            git fetch --depth=1 origin "$BRANCH"
+            git switch --create "$BRANCH" FETCH_HEAD
+          else
+            git switch --create "$BRANCH"
+          fi
+
       - name: Update changelog
         uses: stefanzweifel/changelog-updater-action@c3660f6019ba507bbd3328a01f623b2b3f7f46ba # v1
         with:
           latest-version: ${{ github.event.release.name }}
           release-notes: ${{ github.event.release.body }}
 
-      - name: Commit updated changelog
-        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7
-        with:
-          branch: main
-          commit_message: Update CHANGELOG
-          file_pattern: CHANGELOG.md
+      # main only takes changes through a pull request, so propose the update instead of pushing it.
+      # The repository must allow GitHub Actions to create pull requests (Settings > Actions > General).
+      # Checks on the pull request start once a maintainer selects "Approve workflows to run".
+      - name: Open pull request
+        run: |
+          if ! git diff --quiet -- CHANGELOG.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --message "Update CHANGELOG for $TAG" -- CHANGELOG.md
+            git push --force origin "$BRANCH"
+          fi
+
+          if [ "$STATE" != "OPEN" ] && ! git diff --quiet origin/main HEAD -- CHANGELOG.md; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "Update CHANGELOG" \
+              --body "Adds the notes of published releases to CHANGELOG.md."
+          fi
+        env:
+          STATE: ${{ steps.branch.outputs.state }}
+          TAG: ${{ github.event.release.tag_name }}
